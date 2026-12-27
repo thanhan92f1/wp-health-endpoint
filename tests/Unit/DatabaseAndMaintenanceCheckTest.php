@@ -24,7 +24,7 @@ final class DatabaseAndMaintenanceCheckTest extends TestCase {
 	 * @param string      $error  Value of last_error.
 	 */
 	private static function db( ?string $result, string $error = '' ): \wpdb {
-		$db = new class() extends \wpdb {
+		$db             = new class() extends \wpdb {
 			/**
 			 * Canned result.
 			 *

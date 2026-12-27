@@ -46,6 +46,7 @@ final class CheckResult {
 	 */
 	public function __construct( string $status, string $message = '', array $data = array() ) {
 		if ( ! Status::is_valid( $status ) ) {
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Not HTML output; caught and reported as JSON.
 			throw new InvalidArgumentException( sprintf( 'Unknown check status "%s".', $status ) );
 		}
 
