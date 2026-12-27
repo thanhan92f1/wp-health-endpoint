@@ -28,11 +28,22 @@ fetch() {
 if [[ "$WP_VERSION" == "latest" ]]; then
     WP_VERSION="$(fetch https://api.wordpress.org/core/version-check/1.7/ | jq -r '.offers[0].version')"
 fi
-echo "Testing against WordPress ${WP_VERSION}"
+
+# wordpress-develop tags every release as x.y.z (7.2.0, not 7.2); pick the newest
+# patch release of the requested branch, or the exact version if one was given.
+WP_TAG="$(git ls-remote --tags --refs https://github.com/WordPress/wordpress-develop.git "refs/tags/${WP_VERSION}*" \
+    | sed 's#.*refs/tags/##' \
+    | grep -E "^${WP_VERSION//./\\.}(\.[0-9]+)?\$" \
+    | sort -V | tail -n 1 || true)"
+if [[ -z "$WP_TAG" ]]; then
+    echo "No wordpress-develop tag found for ${WP_VERSION}" >&2
+    exit 1
+fi
+echo "Testing against WordPress ${WP_TAG}"
 
 if [[ ! -f "${WP_DEVELOP_DIR}/wp-tests-config-sample.php" ]]; then
     mkdir -p "$WP_DEVELOP_DIR"
-    fetch "https://github.com/WordPress/wordpress-develop/archive/refs/tags/${WP_VERSION}.tar.gz" \
+    fetch "https://github.com/WordPress/wordpress-develop/archive/refs/tags/${WP_TAG}.tar.gz" \
         | tar -xz --strip-components=1 -C "$WP_DEVELOP_DIR"
 fi
 
