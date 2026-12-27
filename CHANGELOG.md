@@ -20,3 +20,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `Authorization: Bearer`) or an administrator session shows every check.
 - Readiness results are cached for 5 seconds by default; `?fresh=1` bypasses the cache for
   authorized callers only.
+- Integration tests that dispatch real REST requests inside the official WordPress test
+  suite (wordpress-develop) against MySQL, on WordPress latest and 6.3.
