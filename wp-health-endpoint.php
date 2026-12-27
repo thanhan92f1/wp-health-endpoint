@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Health Endpoint
+ * Plugin Name:       Health Check Endpoints
  * Plugin URI:        https://github.com/thanhan92f1/wp-health-endpoint
  * Description:       Liveness and readiness REST endpoints (200/503) for load balancers, Kubernetes probes and uptime monitors.
  * Version:           0.1.0

@@ -30,3 +30,13 @@ can run the same script locally if you have a disposable MySQL database.
 2. Add or update tests for behaviour changes.
 3. Add a line to the `Unreleased` section of `CHANGELOG.md`.
 4. Anonymous responses must never reveal more than the overall status.
+
+## Building the zip
+
+```sh
+bin/build-zip.sh              # dist/wp-health-endpoint-<version>.zip + SHA256SUMS
+```
+
+The version in the plugin header, the `VERSION` constant and `Stable tag` in
+`readme.txt` must match; the script refuses to build otherwise. Releases are
+built by the `Release` workflow when a `v*` tag is pushed.
