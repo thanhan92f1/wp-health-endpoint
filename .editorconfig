@@ -17,3 +17,7 @@ trim_trailing_whitespace = false
 
 [readme.txt]
 trim_trailing_whitespace = false
+
+[*.sh]
+indent_style = space
+indent_size = 4

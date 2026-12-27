@@ -65,3 +65,34 @@ jobs:
           tar -xzf "${tarball}" gitleaks
           sudo mv gitleaks /usr/local/bin/gitleaks
       - run: gitleaks git --no-banner --redact -v .
+
+  integration:
+    name: Integration (WP ${{ matrix.wp }}, PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { wp: latest, php: '8.4' }
+          - { wp: latest, php: '8.2' }
+          # Oldest supported version ("Requires at least" in the plugin header).
+          - { wp: '6.3', php: '8.2' }
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress_test
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=5s --health-timeout=5s --health-retries=30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          extensions: mysqli
+          tools: composer:v2
+      - run: bin/run-integration-tests.sh ${{ matrix.wp }}
