@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-27
+
 ### Added
 
 - `GET /wp-json/health/v1/live`: liveness, 200 whenever PHP and WordPress respond.
@@ -22,3 +24,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   authorized callers only.
 - Integration tests that dispatch real REST requests inside the official WordPress test
   suite (wordpress-develop) against MySQL, on WordPress latest and 6.3.
+- `readme.txt` in the WordPress plugin directory format.
+- Release workflow that runs the whole CI suite, builds the plugin zip with `git archive`
+  (checking that the plugin header, `VERSION` constant and `Stable tag` agree) and publishes
+  it with `SHA256SUMS`; CI installs the zip into a real site and checks the endpoints over HTTP.
+
+[Unreleased]: https://github.com/thanhan92f1/wp-health-endpoint/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/thanhan92f1/wp-health-endpoint/releases/tag/v0.1.0

@@ -13,8 +13,10 @@ use WpHealthEndpoint\CheckResult;
 /**
  * Fails while WordPress is in maintenance mode (core, plugin or theme updates).
  *
- * Only readiness fails, so an orchestrator drains the instance during the
- * update instead of killing it; liveness keeps answering 200.
+ * Note that over HTTP WordPress itself answers every request with a 503
+ * maintenance page while a fresh `.maintenance` file exists, before any plugin
+ * loads. This check makes the state explicit for in-process callers
+ * (rest_do_request(), WP-CLI) and in detailed output.
  */
 final class MaintenanceCheck implements Check {
 

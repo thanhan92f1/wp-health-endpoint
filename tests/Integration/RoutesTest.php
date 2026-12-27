@@ -198,12 +198,19 @@ final class RoutesTest extends WP_UnitTestCase {
 		$this->assertSame( 503, $this->ready_with_token()->get_status() );
 	}
 
-	public function test_maintenance_mode_drains_but_stays_alive(): void {
+	public function test_maintenance_mode_fails_readiness(): void {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 		file_put_contents( ABSPATH . '.maintenance', '<?php $upgrading = ' . time() . ';' );
 
 		$this->assertSame( 503, $this->get( '/health/v1/ready' )->get_status() );
-		$this->assertSame( 200, $this->get( '/health/v1/live' )->get_status() );
+	}
+
+	public function test_stale_maintenance_file_is_ignored(): void {
+		// WordPress ignores a .maintenance file older than ten minutes (an aborted update).
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		file_put_contents( ABSPATH . '.maintenance', '<?php $upgrading = ' . ( time() - HOUR_IN_SECONDS ) . ';' );
+
+		$this->assertSame( 200, $this->get( '/health/v1/ready' )->get_status() );
 	}
 
 	public function test_results_are_cached_and_fresh_needs_the_token(): void {
