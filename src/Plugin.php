@@ -84,9 +84,10 @@ final class Plugin {
 	 * @phpstan-param WP_REST_Request<array<string, mixed>> $request
 	 */
 	public static function ready( WP_REST_Request $request ): WP_REST_Response {
+		// The route schema declares "fresh" as boolean, so WordPress has already sanitized it.
 		$config     = Config::from_environment();
 		$authorized = self::is_authorized( $request, $config );
-		$fresh      = $authorized && rest_sanitize_boolean( $request->get_param( 'fresh' ) );
+		$fresh      = $authorized && true === $request->get_param( 'fresh' );
 		$now        = time();
 		$cache      = new ResultCache( $config->cache_ttl );
 
@@ -183,7 +184,7 @@ final class Plugin {
 	 * JSON response that no cache or crawler should keep.
 	 *
 	 * @param array<string, mixed> $body Body.
-	 * @param int                  $code HTTP status.
+	 * @param int<100, 599>        $code HTTP status.
 	 */
 	private static function response( array $body, int $code ): WP_REST_Response {
 		$response = new WP_REST_Response( $body, $code );

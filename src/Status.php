@@ -56,6 +56,7 @@ final class Status {
 	 * traffic here".
 	 *
 	 * @param string $status Overall status.
+	 * @return 200|503
 	 */
 	public static function http_code( string $status ): int {
 		return self::FAIL === $status ? 503 : 200;

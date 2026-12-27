@@ -38,9 +38,6 @@ final class PluginTest extends TestCase {
 
 		Functions\when( 'get_option' )->justReturn( '' );
 		Functions\when( 'current_user_can' )->justReturn( false );
-		Functions\when( 'rest_sanitize_boolean' )->alias(
-			static fn ( $value ) => in_array( $value, array( true, 1, '1', 'true' ), true )
-		);
 		Functions\when( '_get_cron_array' )->justReturn( array() );
 		Functions\when( 'wp_upload_dir' )->justReturn( array( 'basedir' => sys_get_temp_dir() ) );
 		Functions\when( 'wp_is_maintenance_mode' )->justReturn( false );
