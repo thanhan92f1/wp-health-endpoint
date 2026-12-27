@@ -1,0 +1,10 @@
+parameters:
+  level: 8
+  paths:
+    - wp-health-endpoint.php
+    - uninstall.php
+    - src
+    - tests/Unit
+  treatPhpDocTypesAsCertain: false
+  excludePaths:
+    - tests/Unit/Stubs.php
